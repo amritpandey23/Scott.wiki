@@ -2,22 +2,35 @@ Event refers to an entity that gets triggered when some action happens in the se
 
 ## STEP 1 - Write an Event
 
-Lets create an event file named `createChannel.js` inside `events/` directory. Inside this file we will add some essential code that will help run this event.
+First decide which event you want to work on, each event has its own directory. Here we are going to work with `message` event. So lets create a file named `Hi.js` inside `/events/message/` directory. Any file name prefixed with `Bot.` is a client specific event handler file. If your event is bot specific, prefix your file name with `Bot` eg. `Bot.Hi.js`.
+
+Every event is a `constructor` and needs to be initialised. Create a base class for your event in this file.
+
+`Hi.js` 👇
 
 ```js
-exports.run = (client, channel) => {};
+const BaseEvent = require('../BaseEvent');
+
+class Hi extends BaseEvent {
+  async handle(message) {
+    if (message.content.toLowerCase() === 'hi') message.reply('hello');
+  }
+}
+
+module.exports = Hi;
 ```
 
-In the above code we have just exported a function named `run`, this function accepts two arguments, `client: Discord.Client()` and `obj: any`. Here client is our bot and object is channel which gets emitted by the event trigger whenever any channel is created. Lets now log a message.
+The `handle` function will handle your execution code. Each event throws an object when it is triggered, in this case it is `message` object. Passing this object to handle function will help you utilise it.
+
+## STEP 2 - Registering Event
+
+After writing this event handler, you must register it in `/configurations/events.js` file. Under the event name, add the file name in the associated array.
+`/configurations/events.js` 👇
 
 ```js
-exports.run = (client, channel) => {
-  console.log(
-    `A new channel with id ${channel.id} and type ${
-      channel.type
-    } was created at ${channel.createdAt}.`
-  );
+module.exports = {
+  message: ['Bot.SharedCommandHandler', 'Hi']
 };
 ```
 
-> Everything you want to happen needs to end up inside `run` function block.
+Note: Do not add `.js` extension in the file name.
