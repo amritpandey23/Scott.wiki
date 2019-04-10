@@ -1,5 +1,3 @@
-# Getting Started
-
 This pages have information on setting up and running bot locally on your system. To run bot you will need a bot token. Check the procedure to get token and adding bot to a server [here](https://www.digitaltrends.com/gaming/how-to-make-a-discord-bot/).
 
 ## Installing
