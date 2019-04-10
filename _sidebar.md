@@ -14,7 +14,7 @@
 ### Add an event
 
 - [Write new event](https://github.com/ap4gh/mr_scott/wiki/Add-new-Events#step-1---write-an-event)
-- [Register Event](https://github.com/ap4gh/mr_scott/wiki/Add-new-Events#step-1---registering-event)
+- [Register Event](https://github.com/ap4gh/mr_scott/wiki/Add-new-Events#step-2---registering-event)
 
 ### Create a command
 
