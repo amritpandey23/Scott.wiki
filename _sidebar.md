@@ -1,2 +1,3 @@
-    Getting Started
-        - [Installing](Home.md#Installing)
+# Getting Started
+
+    * [Installing](Home.md#Installing)
